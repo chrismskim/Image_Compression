@@ -16,7 +16,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from demo_analysis import IMAGES, analyze_image
+from demo_analysis import IMAGES, analyze_image  # noqa: E402
+from baseline import downsample_baseline, quality_scores  # noqa: E402
 
 
 st.set_page_config(
@@ -264,6 +265,71 @@ with metric4:
     st.metric(
         label="Storage Reduction",
         value=f"{storage_reduction:.2f}%",
+    )
+
+
+# ============================================================
+# Baseline: downsampling with the same storage budget
+# ============================================================
+
+st.divider()
+st.subheader("Baseline: Downsampling at the Same Storage")
+
+baseline_image, baseline_storage, baseline_grid = downsample_baseline(
+    original,
+    compressed_storage,
+)
+svd_scores = quality_scores(original, reconstructed)
+baseline_scores = quality_scores(original, baseline_image)
+
+svd_column, baseline_column, table_column = st.columns(
+    [1, 1, 1.4],
+    gap="medium",
+)
+
+with svd_column:
+    st.markdown(f"**SVD, rank {rank}**")
+    st.image(display_reconstruction, clamp=True, width=230)
+    st.caption(f"{compressed_storage:,} stored scalars")
+
+with baseline_column:
+    st.markdown(
+        f"**Downsampled {baseline_grid[0]} × {baseline_grid[1]}**"
+    )
+    st.image(np.clip(baseline_image, 0.0, 1.0), clamp=True, width=230)
+    st.caption(
+        f"{baseline_storage:,} stored scalars, upsampled (bilinear)"
+    )
+
+with table_column:
+    comparison = pd.DataFrame(
+        {
+            "Our SVD": [
+                svd_scores["relative_error"],
+                svd_scores["psnr"],
+                svd_scores["ssim"],
+            ],
+            "Downsample": [
+                baseline_scores["relative_error"],
+                baseline_scores["psnr"],
+                baseline_scores["ssim"],
+            ],
+        },
+        index=[
+            "Relative error (lower is better)",
+            "PSNR in dB (higher is better)",
+            "SSIM (higher is better)",
+        ],
+    )
+    st.dataframe(comparison.style.format("{:.3f}"), use_container_width=True)
+
+    svd_wins = svd_scores["ssim"] > baseline_scores["ssim"]
+    st.caption(
+        ("SVD" if svd_wins else "Downsampling")
+        + " has the higher SSIM at this storage budget. "
+        "Truncated SVD is the best rank-k approximation (Eckart–Young), "
+        "but downsampling is not limited to rank k and uses the "
+        "local smoothness of natural images."
     )
 
 
