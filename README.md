@@ -308,6 +308,108 @@ The final report includes the mathematical appendix,
 image-compression experiments, numerical verification,
 probability and uncertainty analysis, and conclusions.
 
+
+## Interactive Dashboard and Four-Image Demonstration
+
+The project includes an interactive Streamlit dashboard and a terminal-based demonstration for four grayscale images.
+
+### Demonstration Images
+
+| Image | Source file |
+|---|---|
+| Grace Hopper | `data/grace_hopper.jpg` |
+| Astronaut | `data/astronaut.png` |
+| Cameraman | `data/cameraman.png` |
+| Coffee | `data/coffee.png` |
+
+All four images are resized to 128 x 128 pixels for the demonstration.
+
+The original full-resolution Grace Hopper experiment remains unchanged.
+
+### Launch the Streamlit Dashboard
+
+From the repository root:
+
+```powershell
+python -m streamlit run app.py
+```
+
+The dashboard provides:
+
+- Selection between four images
+- Adjustable reconstruction rank
+- Original and reconstructed images
+- Retained energy and squared reconstruction error
+- Theoretical compression ratio and storage reduction
+- Cumulative singular-component energy plot
+- Reconstruction error visualization
+- PNG export of the reconstructed image
+
+The dashboard uses the custom power-iteration and deflation implementation in `src/methods.py`.
+
+### Terminal Demonstration
+
+Run all four images at rank 5:
+
+```powershell
+python src\run_all_images.py
+```
+
+Run all four images at rank 10:
+
+```powershell
+python src\run_all_images.py --rank 10
+```
+
+### Four-Image Results
+
+| Image | Energy at rank 5 | Energy at rank 10 |
+|---|---:|---:|
+| Grace Hopper | 91.0824% | 95.8502% |
+| Astronaut | 93.1960% | 97.0923% |
+| Cameraman | 98.0526% | 99.0748% |
+| Coffee | 96.3280% | 98.4147% |
+
+The theoretical original-to-factor storage ratios are:
+
+- Rank 5: approximately 12.75x
+- Rank 10: approximately 6.38x
+
+These measurements are based on scalar counts rather than encoded image file sizes.
+
+### Numerical Verification
+
+Run:
+
+```powershell
+python src\verify_demo.py
+```
+
+The verification compares our custom rank-5 and rank-10 reconstructions with NumPy's reference SVD for each image.
+
+All eight numerical comparisons passed with a relative tolerance of 1e-5.
+
+The largest relative reconstruction difference observed was approximately 8.259e-13.
+
+The existing two repository unit tests also passed:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Higher reconstruction ranks are available in the dashboard but have not been independently verified across all four images.
+
+### Demo Implementation Files
+
+- `app.py` - Interactive Streamlit dashboard
+- `src/demo_analysis.py` - Shared image loading and SVD analysis
+- `src/prepare_demo_images.py` - Sample-image preparation
+- `src/run_all_images.py` - Terminal demonstration
+- `src/verify_demo.py` - Numerical verification against NumPy
+
+The three additional images originate from the scikit-image example-data collection. Review the applicable image attribution and redistribution terms before publicly distributing the dataset.
+
+
 ## Limitations
 
 - Forming the Gram matrix squares the condition number for nonzero singular values, potentially reducing numerical accuracy.
