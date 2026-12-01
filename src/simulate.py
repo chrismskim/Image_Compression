@@ -2,6 +2,7 @@
 from pathlib import Path
 import numpy as np
 
+
 def simulate_low_rank(m=120, n=80, r=5, noise=0.01, seed=0):
     """Return the noisy matrix A and the clean rank-r signal A_true."""
     rng = np.random.default_rng(seed)
