@@ -8,8 +8,8 @@
 
 | Member | Role | Main contributions |
 |---|---|---|
-| Minseong Kim | Iteration 2 Project Leader | Derivations Q4–Q5 (Frobenius energy, truncation error, storage), retained energy and k95, Iteration 2 image analysis and rank-5 simulation (`svd_core.py`, `load_image.py`, `simulate.py`, `tests/test_svd.py`), Iteration 2 report; checked Q1–Q3 |
-| Vaenkatakrishnan Srinivasan | Iteration 3 Project Leader | Derivations Q1–Q3 (Gram matrix, left singular vectors, rank-one expansion), power-iteration SVD (`methods.py`), verification scripts, Gaussian-noise analysis, Streamlit dashboard and four-image demo, Iteration 3 and final reports; checked Q4–Q5 |
+| Minseong Kim | Project Leader | Derivations Q4–Q5 (Frobenius energy, truncation error, storage), retained energy and k95, Iteration 2 image analysis and rank-5 simulation, baseline comparison, and project coordination; checked Q1–Q3 |
+| Vaenkatakrishnan Srinivasan | Team Member — Algorithm, Verification and Demo Lead | Derivations Q1–Q3 (Gram matrix, left singular vectors, rank-one expansion), power-iteration SVD, verification scripts, Gaussian-noise analysis, Streamlit dashboard and four-image demo; checked Q4–Q5 |
 
 Both members selected the topic and images, cross-checked each other's derivations, and prepared the final report and presentation.
 
@@ -348,10 +348,10 @@ Image_Compression/
 
 - [Iteration 2 Report](docs/DS5020_Iteration2_Report.pdf)
 - [Iteration 3 Report](docs/DS5020_Iteration3_Report.pdf)
-- [Final Project Report](docs/DS5020_Final_Project_Report.pdf)
+- [Final Project Report](docs/DS5020_Final_Report_Team_11.pdf)
 - [Project Plan](docs/DS5020_Project_Plan.xlsx)
 
-The final report includes the mathematical appendix, image-compression experiments, numerical verification, probability and uncertainty analysis, and conclusions.
+The final report includes the mathematical derivations, image-compression and reconstruction experiments, custom SVD verification, probability and uncertainty analysis, four-image dashboard, downsampling baseline comparison, and conclusions. The final report identifies Team 11 and Minseong Kim as Project Leader.
 
 ## Limitations
 
