@@ -136,6 +136,26 @@ The core algorithm uses NumPy matrix operations rather than NumPy's built-in SVD
 | `python src/verify_demo.py` | Demo reconstructions vs. NumPy |
 | `python src/load_image.py`, `python src/simulate.py` | Iteration 2 results with the reference SVD |
 
+### Final Technical Report Experiments (Q1–Q5)
+
+Run the additional experiments from the repository root:
+
+```powershell
+python additional_experiments.py
+```
+
+The experiments cover:
+- Rank-one SVD component visualizations (Q1)
+- Singular-value spectrum and energy thresholds (Q2)
+- MSE, PSNR and SSIM comparisons (Q3)
+- Full versus randomized SVD benchmarks (Q4)
+- Gaussian-noise denoising experiments (Q5)
+
+Generated figures are included in `figures/`, and numerical
+results are available in `docs/results.json`.
+
+Runtime measurements depend on the machine used.
+
 ### Unit Tests
 
 `tests/` contains 26 tests:
@@ -348,7 +368,7 @@ Image_Compression/
 
 - [Iteration 2 Report](docs/DS5020_Iteration2_Report.pdf)
 - [Iteration 3 Report](docs/DS5020_Iteration3_Report.pdf)
-- [Final Project Report](docs/DS5020_Final_Report_Team_11.pdf)
+- [Final Technical Report — Team 11](docs/DS5020_Team11_Final_Technical_Report.pdf)
 - [Project Plan](docs/DS5020_Project_Plan.xlsx)
 
 The final report includes the mathematical derivations, image-compression and reconstruction experiments, custom SVD verification, probability and uncertainty analysis, four-image dashboard, downsampling baseline comparison, and conclusions. The final report identifies Team 11 and Minseong Kim as Project Leader.
